@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio | Student Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* BASIC SETTINGS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f7fc;
+            color: #25233a;
+            line-height: 1.7;
+        }
+
+        :root {
+            --purple: #8064c9;
+            --light-purple: #eee9fa;
+            --dark: #25233a;
+            --white: #ffffff;
+        }
+
+        /* NAVIGATION BAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--purple);
+        }
+
+        /* WELCOME SECTION */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px 10%;
+            background: linear-gradient(135deg, #eee9fa, #ffffff);
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content .tag {
+            display: inline-block;
+            background: white;
+            color: var(--purple);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 58px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--purple);
+        }
+
+        .hero p {
+            color: #666477;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--purple);
+            color: white;
+            padding: 13px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #6045a8;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            width: 300px;
+            height: 300px;
+            min-width: 240px;
+            border-radius: 50%;
+            background: var(--light-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 110px;
+            box-shadow: 0 15px 40px rgba(128,100,201,0.15);
+        }
+
+        /* COMMON SECTION SETTINGS */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading span {
+            color: var(--purple);
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* ABOUT SECTION */
+        .about-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+            text-align: center;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about-content p {
+            color: #666477;
+            font-size: 15px;
+        }
+
+        /* EDUCATION SECTION */
+        .education-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .education-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border-left: 5px solid var(--purple);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+        }
+
+        .education-card h3 {
+            color: var(--purple);
+            margin-bottom: 10px;
+        }
+
+        .education-card p {
+            color: #666477;
+            font-size: 14px;
+        }
+
+        /* SKILLS SECTION */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill {
+            background: white;
+            color: var(--purple);
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            background: var(--purple);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* HOBBIES SECTION */
+        .hobbies-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .hobby-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .hobby-card .emoji {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .hobby-card h3 {
+            font-size: 17px;
+        }
+
+        /* CONTACT SECTION */
+        .contact {
+            background: var(--light-purple);
+            text-align: center;
+        }
+
+        .contact-box {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .contact-box p {
+            color: #666477;
+            margin-bottom: 20px;
+        }
+
+        .contact-box a {
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li a {
+                font-size: 11px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 55px 7%;
+            }
+
+            .hero-image {
+                width: 220px;
+                height: 220px;
+                font-size: 80px;
+            }
+
+            section {
+                padding: 60px 7%;
+            }
+
+            .education-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hobbies-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">MyPortfolio.</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#hobbies">Interests</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- WELCOME SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+            <h1>Hi, I'm <span>Your Name</span></h1>
+
+            <p>
+                A passionate first-year engineering student
+                exploring technology, creativity and new opportunities.
+                I love learning new things and turning ideas into reality.
+            </p>
+
+            <a href="#about" class="btn">Discover More →</a>
+
+        </div>
+
+        <div class="hero-image">
+            👩🏻‍💻
+        </div>
+
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about">
+
+        <div class="section-heading">
+            <h2>About <span>Me</span></h2>
+            <p>A little introduction about who I am.</p>
+        </div>
+
+        <div class="about-content">
+
+            <p>
+                Hello! I'm <strong>Your Name</strong>, a first-year
+                engineering student at <strong>College Name</strong>.
+                I am an enthusiastic learner who enjoys exploring
+                technology, developing new skills and challenging myself.
+
+                I believe in continuous learning, creativity and
+                personal growth. My goal is to gain knowledge,
+                experience new opportunities and build something
+                meaningful through my journey.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+
+        <div class="section-heading">
+            <h2>My <span>Education</span></h2>
+            <p>My academic journey so far.</p>
+        </div>
+
+        <div class="education-container">
+
+            <div class="education-card">
+                <h3>🎓 Undergraduate Degree</h3>
+                <p><strong>College:</strong> Your College Name</p>
+                <p><strong>Course:</strong> B.Tech in Your Branch</p>
+                <p><strong>Year:</strong> 2026 - Present</p>
+            </div>
+
+            <div class="education-card">
+                <h3>📚 School Education</h3>
+                <p><strong>School:</strong> Your School Name</p>
+                <p><strong>Qualification:</strong> Class 12</p>
+                <p><strong>Year:</strong> Your Passing Year</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+
+        <div class="section-heading">
+            <h2>My <span>Skills</span></h2>
+            <p>Things I know and skills I am developing.</p>
+        </div>
+
+        <div class="skills-container">
+
+            <div class="skill">Communication</div>
+            <div class="skill">Teamwork</div>
+            <div class="skill">Problem Solving</div>
+            <div class="skill">Creativity</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">Python (Beginner)</div>
+            <div class="skill">Time Management</div>
+
+        </div>
+
+    </section>
+
+    <!-- HOBBIES -->
+    <section id="hobbies">
+
+        <div class="section-heading">
+            <h2>My <span>Interests</span></h2>
+            <p>What I enjoy doing beyond academics.</p>
+        </div>
+
+        <div class="hobbies-container">
+
+            <div class="hobby-card">
+                <div class="emoji">📸</div>
+                <h3>Photography</h3>
+                <p>Capturing moments and exploring creativity.</p>
+            </div>
+
+            <div class="hobby-card">
+                <div class="emoji">🎵</div>
+                <h3>Music</h3>
+                <p>Discovering new music and enjoying different genres.</p>
+            </div>
+
+            <div class="hobby-card">
+                <div class="emoji">💻</div>
+                <h3>Technology</h3>
+                <p>Exploring new technologies and digital innovation.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <div class="section-heading">
+            <h2>Get In <span>Touch</span></h2>
+            <p>Let's connect and create something amazing!</p>
+        </div>
+
+        <div class="contact-box">
+
+            <p>
+                I am always open to new opportunities,
+                collaborations and interesting conversations.
+            </p>
+
+            <p>📧 Email: <a href="mailto:yourmail@example.com">
+                yourmail@example.com</a></p>
+
+            <p>📍 Location: Your City, India</p>
+
+            <p>🔗 LinkedIn:
+                <a href="https://www.linkedin.com/" target="_blank">
+                    My LinkedIn Profile
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 Your Name | Designed with ❤️</p>
+
+    </footer>
+
+</body>
+</html>
